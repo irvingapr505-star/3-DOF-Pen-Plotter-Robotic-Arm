@@ -184,24 +184,6 @@ The assignments are confirmed in the final Arduino sketch. For reliable power de
 
 ## Kinematics and trajectory planning
 
-### Mathematical background
-
-The inverse-kinematics problem determines the joint angles required to reach a specified point. For a simplified RRR mechanism, assume the shoulder pivot is centered above the base axis, the two links have lengths $L_1$ and $L_2$, and the target $(x,y,z)$ is expressed in the base coordinate frame. Let $h$ be shoulder height. The following equations expand the geometric method described in the project report; they are an idealized reference, not a claim that the firmware solves these equations in real time.
-
-$$r=\sqrt{x^2+y^2},\qquad z_s=z-h$$
-
-$$q_1=\operatorname{atan2}(y,x)$$
-
-$$D=\frac{r^2+z_s^2-L_1^2-L_2^2}{2L_1L_2}$$
-
-$$q_3=\operatorname{atan2}(\pm\sqrt{1-D^2},D)$$
-
-$$q_2=\operatorname{atan2}(z_s,r)-\operatorname{atan2}(L_2\sin q_3,L_1+L_2\cos q_3)$$
-
-A solution requires $|D|\leq1$ and must respect physical joint limits. The two signs represent alternative elbow configurations. Real geometry, servo horn orientation, marker offset and mechanical interference can restrict the reachable workspace. The shoulder angle here is measured from the horizontal; the elbow angle is relative to the first link. These mathematical references need not match the zero positions of the physical servos.
-
-For a 100 mm equilateral triangle, one possible local drawing-plane coordinate set is $(0,0)$, $(100,0)$ and $(50,86.603)$ mm. For a square, the vertices are $(0,0)$, $(100,0)$, $(100,100)$ and $(0,100)$ mm. Translate the local coordinates into the robot workspace before generating angles. These are illustrative target coordinates, not measured drawing results.
-
 ### Preliminary angle estimation and calibration
 
 The first programming attempts involved manually estimating joint positions, recording candidate angles at the vertices of a square and checking the movement of the physical arm by trial and error. The handwritten notes below contain candidate angles, joint rotation directions and reference-pose sketches. They show an early calibration experiment, not the final servo commands. Some of the recorded reference angles exceed the available servo-command range because different angular origins and directions were being investigated.
