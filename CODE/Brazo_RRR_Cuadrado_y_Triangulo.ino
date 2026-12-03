@@ -9,7 +9,7 @@
 // -> triangulo -> reposo. LED encendido hasta el final.
 
 Servo servoBase, servoBrazo1, servoBrazo2;
-const byte PIN_BASE = 3, PIN_BRAZO1 = 5, PIN_BRAZO2 = 6, PIN_LED = 13;
+const byte PIN_BASE = 30, PIN_BRAZO1 = 50, PIN_BRAZO2 = 60, PIN_LED = 13;
 const int REPOSO_BASE = 0, REPOSO_BRAZO1 = 0, REPOSO_BRAZO2 = 120;
 const uint16_t N_CUADRADO = 189;
 const uint16_t N_TRIANGULO = 126;
@@ -138,7 +138,7 @@ void irSuave(int desdeB, int desde1, int desde2,
             desde2 + (int)round((hasta2 - desde2) * proporcion));
     delay(PASO_MS);
   }
-  escribir(hastaB, hasta1, hasta2);
+  //escribir(hastaB, hasta1, hasta2);
 }
 
 // Reproduce una trayectoria CAD completa y vuelve a la posicion de reposo.
@@ -182,15 +182,15 @@ void setup() {
   delay(ESPERA_INICIAL_MS);
 
   // 2) Cuadrado y regreso suave a cero.
-  ejecutarFigura(angulosBaseCuadrado, angulosBrazo1Cuadrado,
-                angulosBrazo2CADCuadrado, N_CUADRADO, TIEMPO_CUADRADO_MS);
+  //ejecutarFigura(angulosBaseCuadrado, angulosBrazo1Cuadrado,
+                //angulosBrazo2CADCuadrado, N_CUADRADO, TIEMPO_CUADRADO_MS);
 
   // 3) Permanecer en cero durante 3 segundos.
-  delay(ESPERA_ENTRE_FIGURAS_MS);
+  //delay(ESPERA_ENTRE_FIGURAS_MS);
 
   // 4) Triangulo y regreso suave a cero.
-  ejecutarFigura(angulosBaseTriangulo, angulosBrazo1Triangulo,
-                angulosBrazo2CADTriangulo, N_TRIANGULO, TIEMPO_TRIANGULO_MS);
+  //ejecutarFigura(angulosBaseTriangulo, angulosBrazo1Triangulo,
+                //angulosBrazo2CADTriangulo, N_TRIANGULO, TIEMPO_TRIANGULO_MS);
 
   // 5) Apagar LED, fin de la secuencia.
   digitalWrite(PIN_LED, LOW);
